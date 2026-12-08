@@ -1,0 +1,507 @@
+{
+  "keyword": {
+    "contracts": 30,
+    "cases": {
+      "found": 43,
+      "labeled": 53,
+      "percent": 81.13207547169812,
+      "low": 68.64128355267498,
+      "high": 89.41478805685044
+    },
+    "quotes_match": {
+      "matching": 81,
+      "shown": 537,
+      "percent": 15.083798882681565
+    },
+    "reading_load": {
+      "mean": 17.9,
+      "median": 9.0
+    },
+    "verified": {
+      "verified": 537,
+      "total": 537,
+      "percent": 100.0
+    },
+    "speed": {
+      "median_seconds": 0.0042,
+      "total_hours": 4.9999999999999996e-05,
+      "contracts_timed": 30
+    },
+    "spans": {
+      "touched": 79,
+      "total": 118,
+      "percent": 66.94915254237289
+    },
+    "per_type": {
+      "Change of Control": {
+        "cases": {
+          "found": 9,
+          "labeled": 10,
+          "percent": 90.0,
+          "low": 59.58436145024278,
+          "high": 98.21242504842787
+        },
+        "shown": 34,
+        "matching": 13,
+        "spans": {
+          "touched": 13,
+          "total": 23,
+          "percent": 56.52173913043478
+        }
+      },
+      "Anti-Assignment": {
+        "cases": {
+          "found": 22,
+          "labeled": 22,
+          "percent": 100.0,
+          "low": 85.13404742740389,
+          "high": 100.0
+        },
+        "shown": 284,
+        "matching": 38,
+        "spans": {
+          "touched": 37,
+          "total": 40,
+          "percent": 92.5
+        }
+      },
+      "Exclusivity": {
+        "cases": {
+          "found": 7,
+          "labeled": 10,
+          "percent": 70.0,
+          "low": 39.67732199795652,
+          "high": 89.2210712513788
+        },
+        "shown": 157,
+        "matching": 18,
+        "spans": {
+          "touched": 17,
+          "total": 28,
+          "percent": 60.714285714285715
+        }
+      },
+      "Non-Compete": {
+        "cases": {
+          "found": 5,
+          "labeled": 11,
+          "percent": 45.45454545454545,
+          "low": 21.270957543988047,
+          "high": 71.99122443100117
+        },
+        "shown": 62,
+        "matching": 12,
+        "spans": {
+          "touched": 12,
+          "total": 27,
+          "percent": 44.44444444444444
+        }
+      }
+    },
+    "outside_labels": 0
+  },
+  "gemma per_type v1": {
+    "contracts": 30,
+    "cases": {
+      "found": 49,
+      "labeled": 53,
+      "percent": 92.45283018867924,
+      "low": 82.14127773651575,
+      "high": 97.02609264010981
+    },
+    "quotes_match": {
+      "matching": 69,
+      "shown": 348,
+      "percent": 19.82758620689655
+    },
+    "reading_load": {
+      "mean": 11.6,
+      "median": 9.5
+    },
+    "verified": {
+      "verified": 348,
+      "total": 368,
+      "percent": 94.56521739130434
+    },
+    "speed": {
+      "median_seconds": 21.2515,
+      "total_hours": 0.29985111111111107,
+      "contracts_timed": 30
+    },
+    "spans": {
+      "touched": 71,
+      "total": 118,
+      "percent": 60.16949152542373
+    },
+    "per_type": {
+      "Change of Control": {
+        "cases": {
+          "found": 7,
+          "labeled": 10,
+          "percent": 70.0,
+          "low": 39.67732199795652,
+          "high": 89.2210712513788
+        },
+        "shown": 62,
+        "matching": 7,
+        "spans": {
+          "touched": 8,
+          "total": 23,
+          "percent": 34.78260869565217
+        }
+      },
+      "Anti-Assignment": {
+        "cases": {
+          "found": 22,
+          "labeled": 22,
+          "percent": 100.0,
+          "low": 85.13404742740389,
+          "high": 100.0
+        },
+        "shown": 102,
+        "matching": 25,
+        "spans": {
+          "touched": 26,
+          "total": 40,
+          "percent": 65.0
+        }
+      },
+      "Exclusivity": {
+        "cases": {
+          "found": 10,
+          "labeled": 10,
+          "percent": 100.0,
+          "low": 72.24598312333835,
+          "high": 100.0
+        },
+        "shown": 132,
+        "matching": 23,
+        "spans": {
+          "touched": 23,
+          "total": 28,
+          "percent": 82.14285714285714
+        }
+      },
+      "Non-Compete": {
+        "cases": {
+          "found": 10,
+          "labeled": 11,
+          "percent": 90.9090909090909,
+          "low": 62.26353745137963,
+          "high": 98.3768247737174
+        },
+        "shown": 52,
+        "matching": 14,
+        "spans": {
+          "touched": 14,
+          "total": 27,
+          "percent": 51.851851851851855
+        }
+      }
+    },
+    "outside_labels": 0
+  },
+  "gemma per_type v2": {
+    "contracts": 30,
+    "cases": {
+      "found": 49,
+      "labeled": 53,
+      "percent": 92.45283018867924,
+      "low": 82.14127773651575,
+      "high": 97.02609264010981
+    },
+    "quotes_match": {
+      "matching": 75,
+      "shown": 272,
+      "percent": 27.573529411764707
+    },
+    "reading_load": {
+      "mean": 9.066666666666666,
+      "median": 6.5
+    },
+    "verified": {
+      "verified": 272,
+      "total": 290,
+      "percent": 93.79310344827586
+    },
+    "speed": {
+      "median_seconds": 20.6545,
+      "total_hours": 0.28643944444444447,
+      "contracts_timed": 30
+    },
+    "spans": {
+      "touched": 77,
+      "total": 118,
+      "percent": 65.2542372881356
+    },
+    "per_type": {
+      "Change of Control": {
+        "cases": {
+          "found": 8,
+          "labeled": 10,
+          "percent": 80.0,
+          "low": 49.01568467207233,
+          "high": 94.33190520193067
+        },
+        "shown": 38,
+        "matching": 8,
+        "spans": {
+          "touched": 9,
+          "total": 23,
+          "percent": 39.130434782608695
+        }
+      },
+      "Anti-Assignment": {
+        "cases": {
+          "found": 22,
+          "labeled": 22,
+          "percent": 100.0,
+          "low": 85.13404742740389,
+          "high": 100.0
+        },
+        "shown": 67,
+        "matching": 27,
+        "spans": {
+          "touched": 28,
+          "total": 40,
+          "percent": 70.0
+        }
+      },
+      "Exclusivity": {
+        "cases": {
+          "found": 9,
+          "labeled": 10,
+          "percent": 90.0,
+          "low": 59.58436145024278,
+          "high": 98.21242504842787
+        },
+        "shown": 117,
+        "matching": 24,
+        "spans": {
+          "touched": 24,
+          "total": 28,
+          "percent": 85.71428571428571
+        }
+      },
+      "Non-Compete": {
+        "cases": {
+          "found": 10,
+          "labeled": 11,
+          "percent": 90.9090909090909,
+          "low": 62.26353745137963,
+          "high": 98.3768247737174
+        },
+        "shown": 50,
+        "matching": 16,
+        "spans": {
+          "touched": 16,
+          "total": 27,
+          "percent": 59.25925925925926
+        }
+      }
+    },
+    "outside_labels": 0
+  },
+  "gemma per_type v3": {
+    "contracts": 30,
+    "cases": {
+      "found": 50,
+      "labeled": 53,
+      "percent": 94.33962264150944,
+      "low": 84.62955106387368,
+      "high": 98.05636910726857
+    },
+    "quotes_match": {
+      "matching": 74,
+      "shown": 260,
+      "percent": 28.46153846153846
+    },
+    "reading_load": {
+      "mean": 8.666666666666666,
+      "median": 6.5
+    },
+    "verified": {
+      "verified": 260,
+      "total": 276,
+      "percent": 94.20289855072464
+    },
+    "speed": {
+      "median_seconds": 20.7035,
+      "total_hours": 0.29392250000000003,
+      "contracts_timed": 30
+    },
+    "spans": {
+      "touched": 76,
+      "total": 118,
+      "percent": 64.40677966101696
+    },
+    "per_type": {
+      "Change of Control": {
+        "cases": {
+          "found": 8,
+          "labeled": 10,
+          "percent": 80.0,
+          "low": 49.01568467207233,
+          "high": 94.33190520193067
+        },
+        "shown": 38,
+        "matching": 8,
+        "spans": {
+          "touched": 9,
+          "total": 23,
+          "percent": 39.130434782608695
+        }
+      },
+      "Anti-Assignment": {
+        "cases": {
+          "found": 22,
+          "labeled": 22,
+          "percent": 100.0,
+          "low": 85.13404742740389,
+          "high": 100.0
+        },
+        "shown": 63,
+        "matching": 26,
+        "spans": {
+          "touched": 27,
+          "total": 40,
+          "percent": 67.5
+        }
+      },
+      "Exclusivity": {
+        "cases": {
+          "found": 10,
+          "labeled": 10,
+          "percent": 100.0,
+          "low": 72.24598312333835,
+          "high": 100.0
+        },
+        "shown": 109,
+        "matching": 23,
+        "spans": {
+          "touched": 23,
+          "total": 28,
+          "percent": 82.14285714285714
+        }
+      },
+      "Non-Compete": {
+        "cases": {
+          "found": 10,
+          "labeled": 11,
+          "percent": 90.9090909090909,
+          "low": 62.26353745137963,
+          "high": 98.3768247737174
+        },
+        "shown": 50,
+        "matching": 17,
+        "spans": {
+          "touched": 17,
+          "total": 27,
+          "percent": 62.96296296296296
+        }
+      }
+    },
+    "outside_labels": 0
+  },
+  "gemma all_types v3 (num_ctx 8192)": {
+    "contracts": 30,
+    "cases": {
+      "found": 32,
+      "labeled": 53,
+      "percent": 60.37735849056604,
+      "low": 46.94123578888073,
+      "high": 72.41078808096105
+    },
+    "quotes_match": {
+      "matching": 48,
+      "shown": 115,
+      "percent": 41.73913043478261
+    },
+    "reading_load": {
+      "mean": 3.8333333333333335,
+      "median": 2.0
+    },
+    "verified": {
+      "verified": 115,
+      "total": 134,
+      "percent": 85.82089552238806
+    },
+    "speed": {
+      "median_seconds": 8.172,
+      "total_hours": 0.11200555555555555,
+      "contracts_timed": 30
+    },
+    "spans": {
+      "touched": 49,
+      "total": 118,
+      "percent": 41.52542372881356
+    },
+    "per_type": {
+      "Change of Control": {
+        "cases": {
+          "found": 9,
+          "labeled": 10,
+          "percent": 90.0,
+          "low": 59.58436145024278,
+          "high": 98.21242504842787
+        },
+        "shown": 40,
+        "matching": 10,
+        "spans": {
+          "touched": 10,
+          "total": 23,
+          "percent": 43.47826086956522
+        }
+      },
+      "Anti-Assignment": {
+        "cases": {
+          "found": 13,
+          "labeled": 22,
+          "percent": 59.09090909090909,
+          "low": 38.73447738289381,
+          "high": 76.74444033117963
+        },
+        "shown": 24,
+        "matching": 15,
+        "spans": {
+          "touched": 16,
+          "total": 40,
+          "percent": 40.0
+        }
+      },
+      "Exclusivity": {
+        "cases": {
+          "found": 8,
+          "labeled": 10,
+          "percent": 80.0,
+          "low": 49.01568467207233,
+          "high": 94.33190520193067
+        },
+        "shown": 39,
+        "matching": 19,
+        "spans": {
+          "touched": 19,
+          "total": 28,
+          "percent": 67.85714285714286
+        }
+      },
+      "Non-Compete": {
+        "cases": {
+          "found": 2,
+          "labeled": 11,
+          "percent": 18.181818181818183,
+          "low": 5.136660067100063,
+          "high": 47.69861375782448
+        },
+        "shown": 12,
+        "matching": 4,
+        "spans": {
+          "touched": 4,
+          "total": 27,
+          "percent": 14.814814814814815
+        }
+      }
+    },
+    "outside_labels": 0
+  }
+}

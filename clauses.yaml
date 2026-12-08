@@ -1,0 +1,46 @@
+- name: Change of Control
+  cuad_name: Change Of Control
+  description: Does one party have the right to terminate or is consent or notice required of the counterparty
+    if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially
+    all of its assets or business, or assignment by operation of law?
+  keywords:
+  - change of control
+  - change in control
+  - merger
+  - controlling interest
+  - all or substantially all
+- name: Anti-Assignment
+  cuad_name: Anti-Assignment
+  description: Is consent or notice required of a party if the contract is assigned to a third party?
+  keywords:
+  - assign
+  - assigned
+  - assignment
+  - assignable
+  - transfer
+  - operation of law
+  - delegate
+- name: Exclusivity
+  cuad_name: Exclusivity
+  description: Is there an exclusive dealing commitment with the counterparty? This includes a commitment
+    to procure all “requirements” from one party of certain technology, goods, or services or a prohibition
+    on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating
+    or working with other parties), whether during the contract or after the contract ends (or both).
+  keywords:
+  - exclusive
+  - exclusively
+  - exclusivity
+  - sole supplier
+  - sole source
+- name: Non-Compete
+  cuad_name: Non-Compete
+  description: Is there a restriction on the ability of a party to compete with the counterparty or operate
+    in a certain geography or business or technology sector?
+  keywords:
+  - compete
+  - competing
+  - competitor
+  - competition
+  - competitive
+  - non-compete
+  - noncompetition

@@ -1,0 +1,11 @@
+Beding uses the Contract Understanding Atticus Dataset (CUAD) v1
+by The Atticus Project, licensed under CC BY 4.0.
+https://www.atticusprojectai.org/cuad
+https://github.com/TheAtticusProject/cuad
+https://creativecommons.org/licenses/by/4.0/
+
+Hendrycks, D., Burns, C., Chen, A., and Ball, S. (2021).
+CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review. arXiv:2103.06268.
+
+The data is not included in this repository; `beding fetch` downloads it.
+The clause type descriptions in clauses.yaml are taken from CUAD.

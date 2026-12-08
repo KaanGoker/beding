@@ -1,0 +1,18 @@
+[project]
+name = "beding"
+version = "1.0.0"
+description = "Measure how well an open model on a laptop finds deal clauses in contracts, network off."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["pyyaml>=6", "requests>=2.31"]
+
+[project.scripts]
+beding = "beding.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

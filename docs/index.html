@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beding</title>
+  <meta name="description" content="Beding runs Gemma 4 locally on an 8 GB laptop GPU to extract commercial contract clauses.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111315;
+      --muted: #525866;
+      --rule: #dfe3e8;
+      --rule-strong: #111315;
+      --link: #16324f;
+      --hit: #1b5e3a;
+      --miss: #8a2c17;
+      --miss-bg: #fdf6f4;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    header {
+      border-top: 3px solid var(--rule-strong);
+      padding-top: 18px;
+      margin-bottom: 36px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+
+    .etymology {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 64ch;
+    }
+
+    .takeaway {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin: 0 0 14px;
+      max-width: 54ch;
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 64ch;
+    }
+
+    section {
+      border-top: 1.5px solid var(--rule-strong);
+      padding-top: 16px;
+      margin-top: 40px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 10px;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 64ch;
+    }
+
+    .footnote {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 12px 0 0;
+      max-width: 64ch;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    table.wide {
+      min-width: 520px;
+    }
+
+    thead th {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-align: left;
+      vertical-align: bottom;
+      padding: 8px 12px 8px 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    thead tr.group th {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    thead tr.group th.span-head {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 5px;
+    }
+
+    thead th.num {
+      text-align: right;
+      padding-right: 0;
+      padding-left: 12px;
+    }
+
+    thead th.num-mid {
+      text-align: right;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    tbody th[scope="row"] {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tbody td {
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 12px;
+      padding-right: 0;
+    }
+
+    tbody td.num-mid {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sub {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .ledger {
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 12px 28px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .clause-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0 0 4px;
+    }
+
+    .tally {
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .tally-ok {
+      color: var(--hit);
+      font-weight: 600;
+    }
+
+    .tally-gap {
+      color: var(--miss);
+      font-weight: 600;
+    }
+
+    .quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 64ch;
+    }
+
+    .quote-item {
+      border-left: 2px solid var(--rule-strong);
+      padding-left: 12px;
+    }
+
+    .quote-item.missed {
+      border-left: 3px solid var(--miss);
+      background: var(--miss-bg);
+      padding: 8px 12px;
+    }
+
+    .quote-tag {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .quote-item.missed .quote-tag {
+      color: var(--miss);
+    }
+
+    blockquote {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    dl.specs {
+      margin: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 4px 28px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+    }
+
+    dt {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    dd {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--ink);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+    }
+
+    ul.limits {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    ul.limits li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      max-width: 64ch;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--rule-strong);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 28px 14px 48px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .takeaway {
+        font-size: 1.14rem;
+      }
+
+      .ledger-row,
+      .spec-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      table.wide {
+        min-width: 0;
+      }
+
+      table {
+        font-size: 0.74rem;
+      }
+
+      thead th {
+        font-size: 0.6rem;
+        letter-spacing: 0.01em;
+        padding: 6px 3px 6px 0;
+      }
+
+      thead th.num {
+        padding-left: 3px;
+      }
+
+      thead th.num-mid {
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+
+      tbody th[scope="row"] {
+        font-size: 0.74rem;
+        padding: 8px 3px 8px 0;
+        max-width: 64px;
+      }
+
+      thead th:first-child {
+        max-width: 64px;
+      }
+
+      tbody td {
+        padding: 8px 3px 8px 0;
+      }
+
+      tbody td.num {
+        padding-left: 3px;
+      }
+
+      tbody td.num-mid {
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+
+      .sub {
+        font-size: 0.63rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="meta-bar">
+        <span>CUAD v1 test split (102 contracts)</span>
+        <span>December 8, 2026</span>
+        <span><a href="https://kaangoker.dev" rel="noopener">Kaan Goker</a></span>
+        <span><a href="https://github.com/KaanGoker/beding" rel="noopener">Code on GitHub</a></span>
+      </div>
+      <h1>Beding</h1>
+      <p class="etymology">Dutch for a contract clause.</p>
+      <p class="takeaway">Beding finds nearly as many clauses as keyword search, with under half the reading. Nothing leaves the laptop.</p>
+      <p>Gemma 4 on an 8 GB laptop GPU flags change of control, anti-assignment, exclusivity, and non-compete clauses. Code checks every quote word for word.</p>
+    </header>
+
+    <section aria-labelledby="overall-heading">
+      <h2 id="overall-heading">Overall results</h2>
+      <p class="note">102 CUAD v1 contracts (154 labeled clauses).</p>
+      <div class="table-wrap">
+        <table class="wide">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col" class="num-mid">Clauses found</th>
+              <th scope="col" class="num-mid">Matching quotes</th>
+              <th scope="col" class="num-mid">Quotes / contract</th>
+              <th scope="col" class="num">Median time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Beding</th>
+              <td class="num-mid"><span class="val">85.1%</span><span class="sub">131 of 154</span></td>
+              <td class="num-mid"><span class="val">30.1%</span><span class="sub">197 of 654</span></td>
+              <td class="num-mid"><span class="val">6.4</span><span class="sub">median 3.0</span></td>
+              <td class="num"><span class="val">15.9 s</span><span class="sub">0.84 h total</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Keyword search</th>
+              <td class="num-mid"><span class="val">88.3%</span><span class="sub">136 of 154</span></td>
+              <td class="num-mid"><span class="val">17.1%</span><span class="sub">251 of 1,471</span></td>
+              <td class="num-mid"><span class="val">14.4</span><span class="sub">median 7.0</span></td>
+              <td class="num"><span class="val">0.0 s</span><span class="sub">0.00 h total</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Multiple quotes can match one clause.</p>
+    </section>
+
+    <section aria-labelledby="per-clause-heading">
+      <h2 id="per-clause-heading">By clause type</h2>
+      <div class="table-wrap">
+        <table class="wide">
+          <thead>
+            <tr class="group">
+              <th scope="col"></th>
+              <th scope="col"></th>
+              <th scope="col" colspan="2" class="num-mid span-head">Clauses found</th>
+              <th scope="col" colspan="2" class="num span-head">Matching quotes</th>
+            </tr>
+            <tr>
+              <th scope="col">Clause type</th>
+              <th scope="col" class="num-mid">Labeled</th>
+              <th scope="col" class="num-mid">Beding</th>
+              <th scope="col" class="num-mid">Keyword</th>
+              <th scope="col" class="num-mid">Beding</th>
+              <th scope="col" class="num">Keyword</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Change of Control</th>
+              <td class="num-mid">26</td>
+              <td class="num-mid"><span class="val">76.9%</span><span class="sub">20 of 26</span></td>
+              <td class="num-mid"><span class="val">80.8%</span><span class="sub">21 of 26</span></td>
+              <td class="num-mid"><span class="val">28.6%</span><span class="sub">34 of 119</span></td>
+              <td class="num"><span class="val">29.7%</span><span class="sub">33 of 111</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Anti-Assignment</th>
+              <td class="num-mid">72</td>
+              <td class="num-mid"><span class="val">87.5%</span><span class="sub">63 of 72</span></td>
+              <td class="num-mid"><span class="val">97.2%</span><span class="sub">70 of 72</span></td>
+              <td class="num-mid"><span class="val">48.1%</span><span class="sub">88 of 183</span></td>
+              <td class="num"><span class="val">16.9%</span><span class="sub">119 of 706</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Exclusivity</th>
+              <td class="num-mid">33</td>
+              <td class="num-mid"><span class="val">97.0%</span><span class="sub">32 of 33</span></td>
+              <td class="num-mid"><span class="val">84.8%</span><span class="sub">28 of 33</span></td>
+              <td class="num-mid"><span class="val">21.3%</span><span class="sub">47 of 221</span></td>
+              <td class="num"><span class="val">12.5%</span><span class="sub">55 of 439</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Non-Compete</th>
+              <td class="num-mid">23</td>
+              <td class="num-mid"><span class="val">69.6%</span><span class="sub">16 of 23</span></td>
+              <td class="num-mid"><span class="val">73.9%</span><span class="sub">17 of 23</span></td>
+              <td class="num-mid"><span class="val">21.4%</span><span class="sub">28 of 131</span></td>
+              <td class="num"><span class="val">20.5%</span><span class="sub">44 of 215</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="errors-heading">
+      <h2 id="errors-heading">Why Beding missed 23 clauses</h2>
+      <p>Most misses (17 of 23) were quotes the model found. The word-for-word check or 150-word limit dropped them, often at a page number or footer.</p>
+    </section>
+
+    <section aria-labelledby="example-heading">
+      <h2 id="example-heading">Example contract</h2>
+      <p class="note">ODM Supply Agreement, Organic Preparations Inc. and Agape ATP International Holding Ltd., January 15, 2018.</p>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <div>
+            <p class="clause-name">Change of Control</p>
+            <p class="tally tally-ok">2 of 2 labeled spans caught</p>
+          </div>
+          <div class="quotes">
+            <div class="quote-item">
+              <span class="quote-tag">Flagged, matches label</span>
+              <blockquote>(e) If control of either party shall pass from the present shareholders...</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div>
+            <p class="clause-name">Anti-Assignment</p>
+            <p class="tally tally-ok">3 of 3 labeled spans caught</p>
+          </div>
+          <div class="quotes">
+            <div class="quote-item">
+              <span class="quote-tag">Flagged, matches label</span>
+              <blockquote>(d) On either party assigning or attempting to assign this agreement...</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div>
+            <p class="clause-name">Exclusivity</p>
+            <p class="tally tally-gap">3 of 4 labeled spans caught, 1 missed</p>
+          </div>
+          <div class="quotes">
+            <div class="quote-item">
+              <span class="quote-tag">Flagged, matches label</span>
+              <blockquote>13.1 The Manufacturer hereby appoints the Customer to be the sole and exclusive agent...</blockquote>
+            </div>
+            <div class="quote-item missed">
+              <span class="quote-tag">Missed label (cl. 14.8)</span>
+              <blockquote>The Manufacturer agrees to give the Customer exclusive rights to ... the new products...</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div>
+            <p class="clause-name">Non-Compete</p>
+            <p class="tally tally-gap">0 of 1 labeled span caught, 1 missed</p>
+          </div>
+          <div class="quotes">
+            <div class="quote-item">
+              <span class="quote-tag">Flagged (cl. 3.6, Exclusivity)</span>
+              <blockquote>The Manufacturer covenants not to sell any product listed in this agreement...</blockquote>
+            </div>
+            <div class="quote-item missed">
+              <span class="quote-tag">Missed label (cl. 14.9)</span>
+              <blockquote>...promote, market and sell other product ... That they are non-competing products...</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <dl class="specs">
+        <div class="spec-row">
+          <dt>Model</dt>
+          <dd>Gemma 4 (<code>gemma4:e4b-it-qat</code>) via local Ollama.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Hardware</dt>
+          <dd>RTX 3070 Ti Laptop GPU (8 GB), 0.84 h runtime.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Prompt</dt>
+          <dd>Prompt v3 (<code>per_type</code>), 4,096-token window.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Scoring</dt>
+          <dd>Word-for-word check (93.7% passed), 150-word cap.</dd>
+        </div>
+      </dl>
+      <p class="footnote">95% intervals (overall): Beding 78.6% to 89.8%, keyword 82.3% to 92.5%.</p>
+    </section>
+
+    <section aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading">Limitations</h2>
+      <ul class="limits">
+        <li><strong>US English only.</strong> Not tested on Belgian, Dutch, or French contracts.</li>
+        <li><strong>Public data.</strong> CUAD v1 (2021) may appear in training data.</li>
+        <li><strong>Incomplete labels.</strong> Unlabeled quotes can still be real clauses.</li>
+        <li><strong>Single setup.</strong> One model, one prompt, one 8 GB GPU.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><a href="https://kaangoker.dev" rel="noopener">Kaan Goker</a>. Code on <a href="https://github.com/KaanGoker/beding" rel="noopener">GitHub</a>. Data: <a href="https://www.atticusprojectai.org/cuad" rel="noopener">CUAD v1</a>, The Atticus Project (CC BY 4.0).</p>
+    </footer>
+  </main>
+</body>
+</html>
